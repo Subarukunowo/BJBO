@@ -1,0 +1,51 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme: Material Design 3 DayNight -->
+    <style name="Base.Theme.BJBO" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Brand Color Tokens (design.md) -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+
+        <item name="colorError">@color/danger_red</item>
+        <item name="colorOnError">@color/on_danger</item>
+        <item name="colorErrorContainer">@color/danger_container</item>
+
+        <!-- Surfaces and Backgrounds -->
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/border_divider</item>
+
+        <!-- Status Bar & Navigation Bar Configuration -->
+        <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+
+        <!-- Global Typography Font Family (Plus Jakarta Sans) -->
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.BJBO.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.BJBO.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.BJBO.BodySmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.BJBO.SectionTitle</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.BJBO.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.BJBO.TitleSmall</item>
+
+        <!-- Default Component Styling -->
+        <item name="cardViewStyle">@style/Widget.BJBO.Card</item>
+        <item name="materialCardViewStyle">@style/Widget.BJBO.Card</item>
+        <item name="materialButtonStyle">@style/Widget.BJBO.Button.Primary</item>
+        <item name="bottomNavigationStyle">@style/Widget.BJBO.BottomNavigationView</item>
+    </style>
+
+    <style name="Theme.BJBO" parent="Base.Theme.BJBO" />
+</resources>

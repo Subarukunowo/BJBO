@@ -1,0 +1,39 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base dark application theme: Material Design 3 (values-night) -->
+    <style name="Base.Theme.BJBO" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Brand Color Tokens (Dark Theme Tone) -->
+        <item name="colorPrimary">#4D9FFF</item>
+        <item name="colorOnPrimary">#002D66</item>
+        <item name="colorPrimaryContainer">#00408A</item>
+        <item name="colorOnPrimaryContainer">#D4E4FF</item>
+
+        <item name="colorSecondary">#5CE1E6</item>
+        <item name="colorOnSecondary">#00363A</item>
+        <item name="colorSecondaryContainer">#004F55</item>
+        <item name="colorOnSecondaryContainer">#B2F5EA</item>
+
+        <item name="colorError">#FF6B6B</item>
+        <item name="colorOnError">#600</item>
+        <item name="colorErrorContainer">#93000A</item>
+
+        <!-- Dark Surfaces & Neutral Ramp -->
+        <item name="android:colorBackground">#121417</item>
+        <item name="colorSurface">#1A1D21</item>
+        <item name="colorOnSurface">#E3E6EB</item>
+        <item name="colorSurfaceVariant">#242830</item>
+        <item name="colorOnSurfaceVariant">#9BA3AF</item>
+        <item name="colorOutline">#333A44</item>
+
+        <!-- Status Bar & Navigation Bar Configuration -->
+        <item name="android:statusBarColor">#121417</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="android:navigationBarColor">#1A1D21</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+
+        <!-- Default Component Styling -->
+        <item name="cardViewStyle">@style/Widget.BJBO.Card</item>
+        <item name="materialCardViewStyle">@style/Widget.BJBO.Card</item>
+        <item name="materialButtonStyle">@style/Widget.BJBO.Button.Primary</item>
+        <item name="bottomNavigationStyle">@style/Widget.BJBO.BottomNavigationView</item>
+    </style>
+</resources>
