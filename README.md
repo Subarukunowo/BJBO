@@ -6,20 +6,24 @@ Aplikasi Android native berbasis **Kotlin** dengan arsitektur **MVVM (Model - Vi
 
 ## Tangkapan Layar Aplikasi Mobile
 
-### Beranda Terbaru, Flash Sale, & Katalog Terstruktur
-| Beranda Utama (Header Ringkas, Promo, Flash Sale Timer, `1x6`) | Rekomendasi & Katalog `20x2` | Ruang Obrolan (Chat Anti-HP) |
+### Beranda Terbaru, Flash Sale, & Profil Terpadu
+| Beranda Utama (Header Ringkas, Promo, Flash Sale Timer, `1x6`) | Rekomendasi & Katalog `20x2` | Profil, Saldo BJPay/Rekber & Toko |
 | :---: | :---: | :---: |
-| ![Beranda BJBO Mobile](docs/screenshots/mobile_v2_beranda_top.png) | ![Katalog dan Rekomendasi](docs/screenshots/mobile_v2_beranda_grid.png) | ![Chat Komunitas BJBO](docs/screenshots/mobile_v2_chat.png) |
+| ![Beranda BJBO Mobile](docs/screenshots/mobile_v2_beranda_top.png) | ![Katalog dan Rekomendasi](docs/screenshots/mobile_v2_beranda_grid.png) | ![Profil Terpadu](docs/screenshots/mobile_v2_profil.png) |
 
-### Checkout Kurir, Midtrans In-App, & Pelacakan Peta
-| Pilih Kurir & Metode Bayar | Pembayaran Midtrans In-App | Struk & Peta Tracking Kurir |
+### Checkout Kurir, Midtrans In-App, & Struk Pelacakan
+| Pilih Kurir & Metode Bayar | Pembayaran Midtrans & QRIS In-App | Struk & Peta Tracking Kurir |
 | :---: | :---: | :---: |
-| ![Checkout & Pilihan Kurir](docs/screenshots/mobile_v2_checkout_courier.png) | ![Midtrans In-App Dialog](docs/screenshots/mobile_v2_midtrans_inapp.png) | ![Struk & Tracking OSMDroid](docs/screenshots/mobile_v2_tracking_map.png) |
+| ![Checkout & Pilihan Kurir](docs/screenshots/mobile_v2_checkout_courier.png) | ![Midtrans In-App Dialog](docs/screenshots/mobile_v2_midtrans_inapp.png) | ![Struk & Tracking Kurir](docs/screenshots/mobile_v2_tracking_map.png) |
 
-### Navigasi Transaksi, Profil Terpadu, & Fitur Pendukung
-| Tab Transaksi & Pelacakan | Profil, Saldo BJPay/Rekber & Toko | Detail Produk & Keranjang |
-| :---: | :---: | :---: |
-| ![Daftar Transaksi](docs/screenshots/mobile_v2_transaksi.png) | ![Profil Terpadu](docs/screenshots/mobile_v2_profil.png) | ![Detail Produk](docs/screenshots/mobile_03_detail_produk.png) |
+### Fitur Chat, Notifikasi, & Transaksi 2 POV (Pembeli vs Penjual)
+| Chat Pembeli ke Penjual | Chat Balasan Penjual ke Pembeli | Notifikasi Pembeli | Notifikasi Penjual |
+| :---: | :---: | :---: | :---: |
+| ![Chat Pembeli](docs/screenshots/mobile_v2_chat_pembeli.png) | ![Chat Penjual](docs/screenshots/mobile_v2_chat_penjual.png) | ![Notifikasi Pembeli](docs/screenshots/mobile_v2_notifikasi_pembeli.png) | ![Notifikasi Penjual](docs/screenshots/mobile_v2_notifikasi_penjual.png) |
+
+| Transaksi Pembelian (`Pembeli`) | Penjualan Masuk (`Penjual`) | Kontrol Kirim & Resi (`Penjual`) | Detail Produk & Keranjang |
+| :---: | :---: | :---: | :---: |
+| ![Daftar Transaksi Pembeli](docs/screenshots/mobile_v2_transaksi.png) | ![Penjualan Masuk Penjual](docs/screenshots/mobile_v2_transaksi_penjual.png) | ![Kontrol Penjual](docs/screenshots/mobile_v2_detail_penjual.png) | ![Detail Produk](docs/screenshots/mobile_03_detail_produk.png) |
 
 | Login Akun | Keranjang Belanja | Dompet BJPay & Rekber | Buka Toko BJBO |
 | :---: | :---: | :---: | :---: |
