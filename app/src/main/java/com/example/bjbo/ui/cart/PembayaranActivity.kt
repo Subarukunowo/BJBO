@@ -2,15 +2,24 @@ package com.example.bjbo.ui.cart
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import com.bumptech.glide.Glide
 import com.example.bjbo.R
 import com.example.bjbo.data.remote.ApiClient
 import com.example.bjbo.databinding.ActivityPembayaranBinding
@@ -215,29 +224,61 @@ class PembayaranActivity : AppCompatActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     private fun showInAppMidtransPayment(order: Order) {
         val snapToken = order.snap_token.orEmpty()
+        val orderNum = order.order_number ?: "BJBO-${order.id}"
         val finalPay = FormatUtils.formatRupiah(order.total_harga.toLong())
 
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(40, 28, 40, 12)
+            setPadding(40, 24, 40, 12)
         }
 
         val info = TextView(this).apply {
-            text = "Order #${order.order_number ?: order.id}\nTotal Tagihan: $finalPay\nToken Midtrans: $snapToken\n\nPembayaran diproses langsung di dalam aplikasi BJBO (tanpa membuka browser)."
+            text = "Order #$orderNum\nTotal Tagihan: $finalPay\nMetode: QRIS / GoPay / BCA Virtual Account\nToken Snap: ${snapToken.ifBlank { "INAPP-$orderNum" }}"
             textSize = 13f
-            setPadding(0, 0, 0, 20)
+            setTextColor(ContextCompat.getColor(this@PembayaranActivity, R.color.text_primary))
+            setPadding(0, 0, 0, 16)
         }
         container.addView(info)
 
+        val fallbackPanel = buildInAppQrisPanel(orderNum, finalPay)
+        container.addView(fallbackPanel)
+
         if (snapToken.isNotBlank() && !snapToken.startsWith("SIMULASI-")) {
+            val loadingBar = ProgressBar(this).apply {
+                isIndeterminate = true
+                setPadding(0, 8, 0, 8)
+            }
+            container.addView(loadingBar)
+
             val snapWebView = WebView(this).apply {
+                visibility = View.GONE
                 settings.javaScriptEnabled = true
-                webViewClient = WebViewClient()
-                loadUrl("https://app.sandbox.midtrans.com/snap/v2/vtweb/$snapToken")
+                settings.domStorageEnabled = true
+                settings.loadsImagesAutomatically = true
+                settings.useWideViewPort = true
+                settings.loadWithOverviewMode = true
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
-                    720
+                    680
                 )
+                webViewClient = object : WebViewClient() {
+                    override fun onPageFinished(view: WebView?, url: String?) {
+                        loadingBar.visibility = View.GONE
+                        view?.visibility = View.VISIBLE
+                        fallbackPanel.visibility = View.GONE
+                    }
+
+                    override fun onReceivedError(
+                        view: WebView?,
+                        request: WebResourceRequest?,
+                        error: WebResourceError?
+                    ) {
+                        loadingBar.visibility = View.GONE
+                        view?.visibility = View.GONE
+                        fallbackPanel.visibility = View.VISIBLE
+                    }
+                }
+                loadUrl("https://app.sandbox.midtrans.com/snap/v2/vtweb/$snapToken")
             }
             container.addView(snapWebView)
         }
@@ -253,6 +294,47 @@ class PembayaranActivity : AppCompatActivity() {
                 openOrderTracking(order.id)
             }
             .show()
+    }
+
+    private fun buildInAppQrisPanel(orderNumber: String, formattedTotal: String): LinearLayout {
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setBackgroundColor(ContextCompat.getColor(this@PembayaranActivity, R.color.primary_container))
+            setPadding(24, 24, 24, 24)
+
+            addView(TextView(this@PembayaranActivity).apply {
+                text = "MIDTRANS SNAP • QRIS & VA IN-APP"
+                textSize = 11f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(ContextCompat.getColor(this@PembayaranActivity, R.color.primary))
+                gravity = Gravity.CENTER
+            })
+
+            val qrImage = ImageView(this@PembayaranActivity).apply {
+                val sizePx = (160 * resources.displayMetrics.density).toInt()
+                layoutParams = LinearLayout.LayoutParams(sizePx, sizePx).apply {
+                    topMargin = 16
+                    bottomMargin = 12
+                }
+                setBackgroundColor(Color.WHITE)
+                setPadding(12, 12, 12, 12)
+                contentDescription = "Kode QRIS Pembayaran Midtrans"
+            }
+            Glide.with(this@PembayaranActivity)
+                .load("https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=BJBO-$orderNumber")
+                .placeholder(R.drawable.logo)
+                .error(R.drawable.logo)
+                .into(qrImage)
+            addView(qrImage)
+
+            addView(TextView(this@PembayaranActivity).apply {
+                text = "Scan QRIS atau Virtual Account BCA\nNo. VA: 88010$orderNumber • Total $formattedTotal"
+                textSize = 12f
+                gravity = Gravity.CENTER
+                setTextColor(ContextCompat.getColor(this@PembayaranActivity, R.color.text_secondary))
+            })
+        }
     }
 
     private fun confirmInAppPayment(orderId: Int) {

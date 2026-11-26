@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.bjbo.R
@@ -38,6 +39,7 @@ class OrderListActivity : AppCompatActivity() {
         adapter = OrderAdapter(orders) { order ->
             val intent = Intent(this, InvoiceTrackingActivity::class.java).apply {
                 putExtra("order_id", order.id)
+                putExtra("is_seller", currentRole == "seller")
             }
             startActivity(intent)
         }
@@ -50,13 +52,16 @@ class OrderListActivity : AppCompatActivity() {
 
         binding.btnRoleBuyer.setOnClickListener {
             currentRole = "buyer"
+            updateRoleToggleUI()
             loadOrders()
         }
 
         binding.btnRoleSeller.setOnClickListener {
             currentRole = "seller"
+            updateRoleToggleUI()
             loadOrders()
         }
+        updateRoleToggleUI()
 
         binding.swipeOrders.setOnRefreshListener { loadOrders() }
 
@@ -77,6 +82,19 @@ class OrderListActivity : AppCompatActivity() {
         }
 
         loadOrders()
+    }
+
+    private fun updateRoleToggleUI() {
+        val isBuyer = currentRole == "buyer"
+        val primaryColor = ContextCompat.getColorStateList(this, R.color.primary)
+        val surfaceColor = ContextCompat.getColorStateList(this, R.color.surface)
+        val whiteText = ContextCompat.getColor(this, R.color.white)
+        val primaryText = ContextCompat.getColor(this, R.color.primary)
+
+        binding.btnRoleBuyer.backgroundTintList = if (isBuyer) primaryColor else surfaceColor
+        binding.btnRoleBuyer.setTextColor(if (isBuyer) whiteText else primaryText)
+        binding.btnRoleSeller.backgroundTintList = if (isBuyer) surfaceColor else primaryColor
+        binding.btnRoleSeller.setTextColor(if (isBuyer) primaryText else whiteText)
     }
 
     private fun loadOrders() {

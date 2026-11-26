@@ -7,8 +7,12 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.example.bjbo.R
+import com.example.bjbo.data.remote.ApiClient
 import com.example.bjbo.databinding.ActivityInvoiceTrackingBinding
+import com.example.bjbo.model.ApiResponse
+import com.example.bjbo.model.OrderActionRequest
 import com.example.bjbo.model.OrderTrackingData
+import com.example.bjbo.model.ShipOrderRequest
 import com.example.bjbo.model.UiState
 import com.example.bjbo.util.FormatUtils
 import com.example.bjbo.viewmodel.OrderTrackingViewModel
@@ -17,11 +21,18 @@ import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.Polyline
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class InvoiceTrackingActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityInvoiceTrackingBinding
     private var orderId: Int = 22
+    private var isSellerMode: Boolean = false
+    private var currentShippingStatus: String = "diproses"
+    private var activeCourierName: String = "Kurir Lokal Sedagho Bengkalis"
+    private var activeResi: String = "BKS-8842109"
     private val viewModel: OrderTrackingViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,12 +41,13 @@ class InvoiceTrackingActivity : AppCompatActivity() {
             applicationContext,
             applicationContext.getSharedPreferences("${packageName}_osmdroid", MODE_PRIVATE)
         )
-        Configuration.getInstance().userAgentValue = packageName
+        Configuration.getInstance().userAgentValue = "BJBOSedaghoAndroid/2.1 (+https://github.com/Subarukunowo/BJBO)"
 
         binding = ActivityInvoiceTrackingBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         orderId = intent.getIntExtra("order_id", 22)
+        isSellerMode = intent.getBooleanExtra("is_seller", false)
 
         setupMapDefaults()
         setupUI()
@@ -58,14 +70,87 @@ class InvoiceTrackingActivity : AppCompatActivity() {
         }
 
         binding.btnConfirmDelivered.setOnClickListener {
-            AlertDialog.Builder(this)
-                .setTitle("Konfirmasi Terima Barang")
-                .setMessage("Apakah barang pesanan sudah Anda terima dengan baik? Dana akan otomatis diteruskan ke penjual.")
-                .setPositiveButton("Ya, Selesai") { _, _ ->
-                    viewModel.confirmDelivered(orderId)
-                }
-                .setNegativeButton("Batal", null)
-                .show()
+            if (isSellerMode) {
+                handleSellerAction()
+            } else {
+                AlertDialog.Builder(this)
+                    .setTitle("Konfirmasi Terima Barang")
+                    .setMessage("Apakah barang pesanan sudah Anda terima dengan baik? Dana akan otomatis diteruskan ke penjual.")
+                    .setPositiveButton("Ya, Selesai") { _, _ ->
+                        viewModel.confirmDelivered(orderId)
+                    }
+                    .setNegativeButton("Batal", null)
+                    .show()
+            }
+        }
+        updateActionButtonState()
+    }
+
+    private fun handleSellerAction() {
+        if (currentShippingStatus == "menunggu_konfirmasi") {
+            ApiClient.instance.confirmOrder(orderId, OrderActionRequest(action = "accept"))
+                .enqueue(object : Callback<ApiResponse<Any>> {
+                    override fun onResponse(call: Call<ApiResponse<Any>>, response: Response<ApiResponse<Any>>) {
+                        if (response.isSuccessful) {
+                            Toast.makeText(this@InvoiceTrackingActivity, "Pesanan diterima! Siap dikirim ke pembeli.", Toast.LENGTH_SHORT).show()
+                            currentShippingStatus = "diproses"
+                            binding.tvStatusBadge.text = "DIPROSES"
+                            updateActionButtonState()
+                        } else {
+                            Toast.makeText(this@InvoiceTrackingActivity, "Gagal konfirmasi pesanan", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+
+                    override fun onFailure(call: Call<ApiResponse<Any>>, t: Throwable) {
+                        Toast.makeText(this@InvoiceTrackingActivity, "Kesalahan jaringan", Toast.LENGTH_SHORT).show()
+                    }
+                })
+        } else if (currentShippingStatus == "diproses") {
+            ApiClient.instance.shipOrder(orderId, ShipOrderRequest(kurir_name = activeCourierName, nomor_resi = activeResi))
+                .enqueue(object : Callback<ApiResponse<Any>> {
+                    override fun onResponse(call: Call<ApiResponse<Any>>, response: Response<ApiResponse<Any>>) {
+                        if (response.isSuccessful) {
+                            Toast.makeText(this@InvoiceTrackingActivity, "Pesanan dikirim via $activeCourierName!", Toast.LENGTH_SHORT).show()
+                            currentShippingStatus = "dikirim"
+                            binding.tvStatusBadge.text = "DIKIRIM"
+                            updateActionButtonState()
+                        } else {
+                            Toast.makeText(this@InvoiceTrackingActivity, "Gagal mengirim pesanan", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+
+                    override fun onFailure(call: Call<ApiResponse<Any>>, t: Throwable) {
+                        Toast.makeText(this@InvoiceTrackingActivity, "Kesalahan jaringan", Toast.LENGTH_SHORT).show()
+                    }
+                })
+        }
+    }
+
+    private fun updateActionButtonState() {
+        if (!isSellerMode) {
+            val done = currentShippingStatus == "sampai_tujuan"
+            binding.btnConfirmDelivered.isEnabled = !done
+            binding.btnConfirmDelivered.text = if (done) "Pesanan Selesai • Dana Diteruskan" else "Konfirmasi Barang Diterima"
+            return
+        }
+
+        when (currentShippingStatus) {
+            "menunggu_konfirmasi" -> {
+                binding.btnConfirmDelivered.isEnabled = true
+                binding.btnConfirmDelivered.text = "Penjual: Terima & Proses Pesanan"
+            }
+            "diproses" -> {
+                binding.btnConfirmDelivered.isEnabled = true
+                binding.btnConfirmDelivered.text = "Penjual: Kirim Barang & Aktifkan Resi"
+            }
+            "dikirim" -> {
+                binding.btnConfirmDelivered.isEnabled = false
+                binding.btnConfirmDelivered.text = "Penjual: Paket Dalam Pengiriman Kurir"
+            }
+            else -> {
+                binding.btnConfirmDelivered.isEnabled = false
+                binding.btnConfirmDelivered.text = "Penjual: Selesai • Dana Rekber Cair"
+            }
         }
     }
 
@@ -112,6 +197,10 @@ class InvoiceTrackingActivity : AppCompatActivity() {
         val kurir = data.kurir_name ?: "Kurir Lokal Bengkalis"
         val resi = data.nomor_resi ?: "BKS-SEDAGHO"
         val checkpoint = data.last_checkpoint ?: "Paket sedang dibawa kurir menuju tujuan."
+        activeCourierName = kurir
+        activeResi = resi
+        currentShippingStatus = data.status ?: currentShippingStatus
+        updateActionButtonState()
         binding.tvKurirName.text = kurir
         binding.tvNomorResi.text = resi
         binding.tvLastCheckpoint.text = "Posisi ($kurir): $checkpoint"

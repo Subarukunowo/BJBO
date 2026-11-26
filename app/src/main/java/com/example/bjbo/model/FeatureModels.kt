@@ -37,9 +37,13 @@ data class ChatMessage(
     val id: Int = 0,
     val sender_id: Int = 0,
     val receiver_id: Int = 0,
+    val postingan_id: Int? = null,
     val message: String? = null,
+    val decrypted_message: String? = null,
     val created_at: String? = null
-)
+) {
+    fun readableMessage(): String = decrypted_message?.takeIf { it.isNotBlank() } ?: message.orEmpty()
+}
 
 data class ChatMessagesData(
     val other_user: User? = null,

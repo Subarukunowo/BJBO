@@ -33,7 +33,8 @@ class ChatActivity : AppCompatActivity() {
     private val messages = mutableListOf<ChatMessage>()
     private lateinit var messageAdapter: MessageAdapter
     private var currentUserId: Int = -1
-    private var activeReceiverId: Int = 1
+    private var activeReceiverId: Int = -1
+    private var activePostinganId: Int? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,7 +42,15 @@ class ChatActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         currentUserId = SharedPreferencesHelper.getUserId(this)
-        activeReceiverId = intent.getIntExtra("receiver_id", 1)
+        activeReceiverId = intent.getIntExtra("receiver_id", -1)
+        val initialName = intent.getStringExtra("receiver_name")
+        if (!initialName.isNullOrBlank()) {
+            binding.tvChatTitle.text = initialName
+        }
+        val extraPostId = intent.getIntExtra("postingan_id", 0)
+        if (extraPostId > 0) {
+            activePostinganId = extraPostId
+        }
 
         binding.ivBack.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
@@ -54,7 +63,9 @@ class ChatActivity : AppCompatActivity() {
         binding.btnSendChat.setOnClickListener { sendMessage() }
 
         loadConversations()
-        loadMessages(activeReceiverId)
+        if (activeReceiverId > 0 && activeReceiverId != currentUserId) {
+            loadMessages(activeReceiverId)
+        }
     }
 
     private fun loadConversations() {
@@ -65,16 +76,28 @@ class ChatActivity : AppCompatActivity() {
             ) {
                 val list = response.body()?.data.orEmpty()
                 binding.chipGroupChatContacts.removeAllViews()
+
+                if ((activeReceiverId <= 0 || activeReceiverId == currentUserId) && list.isNotEmpty()) {
+                    val firstPartner = list.firstOrNull { (it.other_user?.id ?: it.user_id) != currentUserId }
+                    if (firstPartner != null) {
+                        activeReceiverId = firstPartner.other_user?.id ?: firstPartner.user_id
+                        activePostinganId = firstPartner.postingan_id ?: activePostinganId
+                        binding.tvChatTitle.text = firstPartner.other_user?.name ?: firstPartner.name ?: "Chat BJBO"
+                        loadMessages(activeReceiverId)
+                    }
+                }
+
                 list.take(8).forEach { conv ->
                     val partner = conv.other_user
                     val partnerId = partner?.id ?: conv.user_id
-                    if (partnerId > 0) {
+                    if (partnerId > 0 && partnerId != currentUserId) {
                         val chip = Chip(this@ChatActivity).apply {
                             text = partner?.name ?: conv.name ?: "Pengguna #$partnerId"
                             isCheckable = true
                             isChecked = partnerId == activeReceiverId
                             setOnClickListener {
                                 activeReceiverId = partnerId
+                                activePostinganId = conv.postingan_id
                                 binding.tvChatTitle.text = text
                                 loadMessages(partnerId)
                             }
@@ -82,9 +105,15 @@ class ChatActivity : AppCompatActivity() {
                         binding.chipGroupChatContacts.addView(chip)
                     }
                 }
+
+                if (activeReceiverId <= 0 || list.isEmpty() && messages.isEmpty()) {
+                    binding.tvEmptyChat.visibility = if (messages.isEmpty()) View.VISIBLE else View.GONE
+                }
             }
 
-            override fun onFailure(call: Call<ApiResponse<List<ChatConversation>>>, t: Throwable) = Unit
+            override fun onFailure(call: Call<ApiResponse<List<ChatConversation>>>, t: Throwable) {
+                binding.tvEmptyChat.visibility = if (messages.isEmpty()) View.VISIBLE else View.GONE
+            }
         })
     }
 
@@ -121,7 +150,9 @@ class ChatActivity : AppCompatActivity() {
         }
 
         binding.etChatInput.text.clear()
-        ApiClient.instance.sendChatMessage(SendChatRequest(receiver_id = activeReceiverId, message = text))
+        ApiClient.instance.sendChatMessage(
+            SendChatRequest(receiver_id = activeReceiverId, postingan_id = activePostinganId, message = text)
+        )
             .enqueue(object : Callback<ApiResponse<ChatMessage>> {
                 override fun onResponse(call: Call<ApiResponse<ChatMessage>>, response: Response<ApiResponse<ChatMessage>>) {
                     val created = response.body()?.data
@@ -165,7 +196,10 @@ class ChatActivity : AppCompatActivity() {
                 ctx,
                 if (isMine) R.color.primary_container else R.color.surface
             )
-            holder.binding.tvChatMessageBody.text = msg.message.orEmpty()
+            holder.binding.tvChatMessageBody.setTextColor(
+                ContextCompat.getColor(ctx, if (isMine) R.color.on_primary_container else R.color.text_primary)
+            )
+            holder.binding.tvChatMessageBody.text = msg.readableMessage()
             holder.binding.tvChatMessageTime.text = msg.created_at?.take(16)?.replace("T", " ") ?: "Baru saja"
         }
 

@@ -43,6 +43,8 @@ class ExplorePostinganAdapter(
                     putExtra("location", postingan.lokasi)
                     putExtra("description", postingan.description)
                     putExtra("image", ApiClient.getFullImageUrl(postingan.image))
+                    putExtra("seller_id", postingan.user_id)
+                    putExtra("seller_name", postingan.username)
                 }
                 context.startActivity(intent)
             }

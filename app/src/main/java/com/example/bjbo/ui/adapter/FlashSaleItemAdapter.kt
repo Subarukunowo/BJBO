@@ -49,6 +49,8 @@ class FlashSaleItemAdapter(
                     putExtra("location", item.lokasi)
                     putExtra("description", item.description)
                     putExtra("image", ApiClient.getFullImageUrl(item.image))
+                    putExtra("seller_id", item.user_id)
+                    putExtra("seller_name", item.username)
                 }
                 context.startActivity(intent)
             }

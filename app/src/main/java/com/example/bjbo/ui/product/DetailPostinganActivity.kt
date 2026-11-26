@@ -104,8 +104,15 @@ class DetailPostinganActivity : AppCompatActivity() {
         }
 
         // Tombol Chat Penjual
+        val sellerId = intent.getIntExtra("seller_id", -1)
+        val sellerName = intent.getStringExtra("seller_name").orEmpty()
         binding.btnChat.setOnClickListener {
-            startActivity(Intent(this, com.example.bjbo.ui.chat.ChatActivity::class.java))
+            val chatIntent = Intent(this, com.example.bjbo.ui.chat.ChatActivity::class.java).apply {
+                if (sellerId > 0) putExtra("receiver_id", sellerId)
+                if (sellerName.isNotBlank()) putExtra("receiver_name", sellerName)
+                putExtra("postingan_id", postinganId)
+            }
+            startActivity(chatIntent)
         }
 
         // Tombol Beli
