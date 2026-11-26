@@ -1,0 +1,41 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <!-- TextView untuk User -->
+    <TextView
+        android:id="@+id/tvUser"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="User Name"
+        android:textStyle="bold"
+        android:textColor="#000000" />
+
+    <!-- RatingBar untuk Bintang -->
+    <RatingBar
+        android:id="@+id/rbRating"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:numStars="5"
+        android:stepSize="1.0"
+        android:isIndicator="true"
+        android:theme="@style/Widget.AppCompat.RatingBar.Small" />
+
+    <!-- TextView untuk Komentar -->
+    <TextView
+        android:id="@+id/tvKomentar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Komentar" />
+
+    <!-- TextView untuk Tanggal -->
+    <TextView
+        android:id="@+id/tvTanggal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tanggal"
+        android:textStyle="italic" />
+
+</LinearLayout>

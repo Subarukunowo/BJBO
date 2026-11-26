@@ -1,0 +1,640 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context=".ui.profile.ProfileActivity">
+
+    <!-- Top App Bar Navigation -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/top_app_bar_height"
+        android:paddingStart="@dimen/spacing_l"
+        android:paddingEnd="@dimen/spacing_l"
+        android:background="@color/surface"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Profil &amp; Akun"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_section_title"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <ImageView
+            android:id="@+id/closeIcon"
+            android:layout_width="@dimen/min_touch_target"
+            android:layout_height="@dimen/min_touch_target"
+            android:src="@drawable/ic_close"
+            android:padding="12dp"
+            android:contentDescription="Tutup"
+            app:tint="@color/text_primary"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Scrollable Profile Content -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/topBar"
+        app:layout_constraintBottom_toTopOf="@id/footerButtons"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_l">
+
+            <!-- Profile Identity Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.BJBO.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_l">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/spacing_l"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:id="@+id/logoImage"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:src="@drawable/logo"
+                        android:background="@drawable/bg_profile_circle"
+                        android:padding="4dp"
+                        android:contentDescription="Logo BJBO" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/spacing_l"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvProfileUserName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="BJBO Bengkalis"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_title_medium"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvProfileUserEmail"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Pengguna Komunitas Terverifikasi"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="@dimen/text_body_small"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Wallet Saldo BJPay & Rekber Card (Dipindahkan dari Header ke Profil) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardProfileWallet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_l"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Saldo Dompet BJPay"
+                                android:textColor="#DBEAFE"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tvProfileSaldoBjpay"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Rp 0"
+                                android:textColor="@color/white"
+                                android:textSize="20sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Escrow Rekber"
+                                android:textColor="#DBEAFE"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tvProfileSaldoRekber"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Rp 0"
+                                android:textColor="@color/white"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Ketuk untuk Top Up, Tarik Dana, &amp; Kelola Rekening Bank &gt;"
+                        android:textColor="#FED7AA"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Group 1: Aktivitas Transaksi & Jual Beli -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Aktivitas Jual Beli"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_body_small"
+                android:textStyle="bold"
+                android:textAllCaps="true"
+                android:layout_marginBottom="@dimen/spacing_xs" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.BJBO.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_l">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Transaksi Saya -->
+                    <LinearLayout
+                        android:id="@+id/rowTransaksiSaya"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/min_touch_target"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="@dimen/spacing_l"
+                        android:paddingEnd="@dimen/spacing_l"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:id="@+id/ivTransaksiSaya"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_transaksi_saya"
+                            android:contentDescription="Transaksi Saya"
+                            app:tint="@color/primary" />
+
+                        <TextView
+                            android:id="@+id/tvTransaksi"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/spacing_m"
+                            android:text="Transaksi Saya"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_body_large"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvTranksaksi"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Riwayat &gt;"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="@dimen/text_caption" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/border_subtle" />
+
+                    <!-- Orderan Saya -->
+                    <LinearLayout
+                        android:id="@+id/rowOrderanSaya"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/min_touch_target"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="@dimen/spacing_l"
+                        android:paddingEnd="@dimen/spacing_l"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:id="@+id/ivOrderanSaya"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_orderan_saya"
+                            android:contentDescription="Orderan Saya"
+                            app:tint="@color/primary" />
+
+                        <TextView
+                            android:id="@+id/tvOrderanSaya"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/spacing_m"
+                            android:text="Orderan Saya"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_body_large"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvOrderanSayaDescription"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Status &gt;"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="@dimen/text_caption" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/border_subtle" />
+
+                    <!-- Produk Dijual -->
+                    <LinearLayout
+                        android:id="@+id/rowProdukDijual"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/min_touch_target"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="@dimen/spacing_l"
+                        android:paddingEnd="@dimen/spacing_l"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:id="@+id/ivProdukDijual"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_produk_dijual"
+                            android:contentDescription="Produk Dijual"
+                            app:tint="@color/primary" />
+
+                        <TextView
+                            android:id="@+id/tvProdukDijual"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/spacing_m"
+                            android:text="Produk Dijual"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_body_large"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvProdukDijualDescription"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Katalog &gt;"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="@dimen/text_caption" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/border_subtle" />
+
+                    <!-- Produk Disukai -->
+                    <LinearLayout
+                        android:id="@+id/rowProdukDisukai"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/min_touch_target"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="@dimen/spacing_l"
+                        android:paddingEnd="@dimen/spacing_l"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:id="@+id/ivProdukDisukai"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_produk_disukai"
+                            android:contentDescription="Produk Disukai"
+                            app:tint="@color/danger_red" />
+
+                        <TextView
+                            android:id="@+id/tvProdukDisukai"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/spacing_m"
+                            android:text="Produk Disukai (Wishlist)"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_body_large"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvProdukDisukaiDescription"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Favorit &gt;"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="@dimen/text_caption" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/border_subtle" />
+
+                    <!-- Dompet BJPay & Rekber -->
+                    <LinearLayout
+                        android:id="@+id/rowDompet"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/min_touch_target"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="@dimen/spacing_l"
+                        android:paddingEnd="@dimen/spacing_l"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:id="@+id/ivDompet"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_wallet"
+                            android:contentDescription="Dompet BJPay"
+                            app:tint="@color/primary" />
+
+                        <TextView
+                            android:id="@+id/tvDompet"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/spacing_m"
+                            android:text="Dompet BJPay &amp; Rekber"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_body_large"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Saldo &gt;"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="@dimen/text_caption" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/border_subtle" />
+
+                    <!-- Buka Toko / Toko Saya -->
+                    <LinearLayout
+                        android:id="@+id/rowBukaToko"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/min_touch_target"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="@dimen/spacing_l"
+                        android:paddingEnd="@dimen/spacing_l"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:id="@+id/ivBukaToko"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_store"
+                            android:contentDescription="Toko Saya"
+                            app:tint="@color/warm_gold" />
+
+                        <TextView
+                            android:id="@+id/tvBukaToko"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/spacing_m"
+                            android:text="Toko Saya / Buka Toko"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_body_large"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Kelola &gt;"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="@dimen/text_caption" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Group 2: Pengaturan Akun & Notifikasi -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pengaturan &amp; Akun"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_body_small"
+                android:textStyle="bold"
+                android:textAllCaps="true"
+                android:layout_marginBottom="@dimen/spacing_xs" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.BJBO.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_l">
+
+                <LinearLayout
+                    android:id="@+id/menuList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Akun Saya -->
+                    <LinearLayout
+                        android:id="@+id/rowAkunSaya"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/min_touch_target"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="@dimen/spacing_l"
+                        android:paddingEnd="@dimen/spacing_l"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:id="@+id/ivAkun"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_account"
+                            android:contentDescription="Akun Saya"
+                            app:tint="@color/primary" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/spacing_m"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvAkunSaya"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Akun Saya"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/text_body_large"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvAkunDescription"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Edit data profil dan keamanan"
+                                android:textColor="@color/text_tertiary"
+                                android:textSize="@dimen/text_caption" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/border_subtle" />
+
+                    <!-- Notifikasi -->
+                    <LinearLayout
+                        android:id="@+id/rowNotifikasi"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/min_touch_target"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="@dimen/spacing_l"
+                        android:paddingEnd="@dimen/spacing_l"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:id="@+id/ivNotifikasi"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_notification"
+                            android:contentDescription="Notifikasi"
+                            app:tint="@color/warning_amber" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="@dimen/spacing_m"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvNotifikasi"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Notifikasi"
+                                android:textColor="@color/text_primary"
+                                android:textSize="@dimen/text_body_large"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvNotifikasiDescription"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Informasi pesanan dan promo"
+                                android:textColor="@color/text_tertiary"
+                                android:textSize="@dimen/text_caption" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Footer Action Buttons (Settings & Logout) -->
+    <LinearLayout
+        android:id="@+id/footerButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/spacing_l"
+        android:paddingEnd="@dimen/spacing_l"
+        android:paddingTop="@dimen/spacing_m"
+        android:paddingBottom="@dimen/spacing_m"
+        android:background="@color/surface"
+        android:elevation="@dimen/elevation_card"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSettings"
+            style="@style/Widget.BJBO.Button.Outlined"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/min_touch_target"
+            android:layout_weight="1"
+            android:layout_marginEnd="@dimen/spacing_s"
+            android:text="Pengaturan" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogout"
+            style="@style/Widget.BJBO.Button.Tonal"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/min_touch_target"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/spacing_s"
+            android:backgroundTint="@color/danger_container"
+            android:textColor="@color/danger_red"
+            android:text="Keluar Akun" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
