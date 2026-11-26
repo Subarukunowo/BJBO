@@ -1,17 +1,11 @@
 package com.example.bjbo.model
-import com.example.bjbo.model.User
 
-// Model utama untuk ulasan
-// Model untuk data pengguna terkait ulasan
 data class UlasanUser(
     val id: Int,
     val name: String,
     val email: String
 )
 
-
-
-// Model utama untuk ulasan
 data class Ulasan(
     val id: Int,
     val postingan_id: Int,
@@ -20,18 +14,15 @@ data class Ulasan(
     val komentar: String,
     val created_at: String?,
     val updated_at: String?,
-    val user: User?,           // Menggunakan model User dari namespace ulasan
-    val postingan: Postingan?  // Menyertakan data postingan terkait
+    val user: User?,
+    val postingan: UlasanPostinganSummary?
 )
 
-
-// Model untuk data postingan terkait ulasan
-data class Postingan(
+data class UlasanPostinganSummary(
     val id: Int,
     val name: String
 )
 
-// Model untuk permintaan penyimpanan atau pembaruan ulasan
 data class UlasanRequest(
     val postingan_id: Int,
     val user_id: Int,
@@ -39,9 +30,14 @@ data class UlasanRequest(
     val komentar: String
 )
 
-// Model generik untuk membungkus respons API
+data class ReviewListData(
+    val reviews: List<Ulasan> = emptyList(),
+    val average_rating: Double = 0.0,
+    val total_reviews: Int = 0
+)
+
 data class ApiResponse<T>(
-    val success: Boolean,   // Indikator keberhasilan
-    val message: String?,    // Pesan untuk pengguna
-    val data: T?            // Data utama
+    val success: Boolean,
+    val message: String?,
+    val data: T?
 )

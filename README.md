@@ -1,77 +1,105 @@
 # BJBO Android App
 
-BJBO adalah aplikasi Android native yang dibangun dengan Kotlin. Aplikasi ini menangani pemetaan (Google Maps & OSMDroid), pembayaran (Midtrans), dan konsumsi API eksternal (Retrofit).
+Aplikasi Android native berbasis **Kotlin** dengan arsitektur **MVVM (Model - View - ViewModel)** untuk komunitas jual beli Kabupaten Bengkalis (**BJBO Sedagho**). Aplikasi ini terintegrasi penuh dengan backend Laravel REST API (`/api/v1`), **Midtrans In-App Payment**, **OpenStreetMap (OSMDroid)** untuk pelacakan kurir & lokasi, serta **Dompet BJPay & Escrow Rekber**.
 
-## Arsitektur Sistem
+---
 
-Aplikasi memisahkan UI dan logika pemrosesan data. UI menggunakan ViewBinding dan DataBinding untuk mengikat antarmuka ke logika aplikasi. Komunikasi jaringan asinkron ditangani melalui Kotlin Coroutines.
+## Tangkapan Layar Aplikasi Mobile
+
+### Beranda Terbaru, Flash Sale, & Katalog Terstruktur
+| Beranda Utama (Header Ringkas, Promo, Flash Sale Timer, `1x6`) | Rekomendasi & Katalog `20x2` | Ruang Obrolan (Chat Anti-HP) |
+| :---: | :---: | :---: |
+| ![Beranda BJBO Mobile](docs/screenshots/mobile_v2_beranda_top.png) | ![Katalog dan Rekomendasi](docs/screenshots/mobile_v2_beranda_grid.png) | ![Chat Komunitas BJBO](docs/screenshots/mobile_v2_chat.png) |
+
+### Checkout Kurir, Midtrans In-App, & Pelacakan Peta
+| Pilih Kurir & Metode Bayar | Pembayaran Midtrans In-App | Struk & Peta Tracking Kurir |
+| :---: | :---: | :---: |
+| ![Checkout & Pilihan Kurir](docs/screenshots/mobile_v2_checkout_courier.png) | ![Midtrans In-App Dialog](docs/screenshots/mobile_v2_midtrans_inapp.png) | ![Struk & Tracking OSMDroid](docs/screenshots/mobile_v2_tracking_map.png) |
+
+### Navigasi Transaksi, Profil Terpadu, & Fitur Pendukung
+| Tab Transaksi & Pelacakan | Profil, Saldo BJPay/Rekber & Toko | Detail Produk & Keranjang |
+| :---: | :---: | :---: |
+| ![Daftar Transaksi](docs/screenshots/mobile_v2_transaksi.png) | ![Profil Terpadu](docs/screenshots/mobile_v2_profil.png) | ![Detail Produk](docs/screenshots/mobile_03_detail_produk.png) |
+
+| Login Akun | Keranjang Belanja | Dompet BJPay & Rekber | Buka Toko BJBO |
+| :---: | :---: | :---: | :---: |
+| ![Login](docs/screenshots/mobile_01_login.png) | ![Keranjang](docs/screenshots/mobile_04_keranjang.png) | ![Dompet BJPay](docs/screenshots/mobile_05_wallet.png) | ![Buka Toko](docs/screenshots/mobile_09_buka_toko.png) |
+
+---
+
+## Arsitektur Sistem (MVVM)
+
+Aplikasi memisahkan layer UI, manajemen state, repository, dan jaringan secara terstruktur di `com.example.bjbo`:
+
+- `data/local/`: `SharedPreferencesHelper` (sesi user & Bearer token), `BarangDBHelper`
+- `data/remote/`: `ApiClient`, `ApiService` (`/api/v1`), `ApiClientNominatim`, `NominatimApi`
+- `data/repository/`: `AuthRepository`, `ProductRepository`, `CartOrderRepository`, `WalletStoreRepository`
+- `model/`: Model data POJO terstruktur dan `UiState<T>`
+- `viewmodel/`: `AuthViewModel`, `HomeViewModel`, `CartViewModel`, `WalletViewModel`, `OrderTrackingViewModel`, `StoreViewModel`, `NotificationViewModel`
+- `ui/`: Layar terkelompok per fitur (`auth`, `home`, `product`, `cart`, `order`, `chat`, `wallet`, `store`, `notification`, `profile`, `fragment`, `adapter`, `component`)
+- `util/`: `FormatUtils` (format Rupiah konsisten)
 
 ```mermaid
 graph TD
     subgraph UI Layer
-        Activity[Activity/Fragment]
-        XML[XML Layouts]
-    end
-    
-    subgraph Business & Data Layer
-        Retrofit[Retrofit & OkHttp]
-        Maps[Google Maps / OSMDroid]
-        Payment[Midtrans Sandbox]
+        Activity[Activity / Fragment]
+        XML[XML ViewBinding Layouts]
     end
 
-    Activity <-->|ViewBinding / DataBinding| XML
-    Activity -->|Network Request| Retrofit
-    Activity -->|Render Map| Maps
-    Activity -->|Process Checkout| Payment
-    Retrofit -->|JSON Response| Activity
+    subgraph State & Repository
+        VM[ViewModel & LiveData]
+        Repo[Repository Layer]
+    end
+
+    subgraph Network & Platform
+        Retrofit[Retrofit 2 & OkHttp 3]
+        Maps[OSMDroid / Google Maps]
+        Payment[Midtrans In-App Checkout]
+    end
+
+    Activity <-->|ViewBinding| XML
+    Activity -->|Observe UiState| VM
+    VM --> Repo
+    Repo -->|REST API /api/v1| Retrofit
+    Activity -->|Render Peta Tracking| Maps
+    Activity -->|Bayar di Aplikasi| Payment
 ```
 
-## Kompleksitas dan Alur Data
+---
 
-Sistem memiliki beberapa titik integrasi yang berjalan bersamaan:
+## Fitur Utama
 
-1. **Pemetaan dan Lokasi**: Aplikasi menggunakan Google Maps atau OpenStreetMap (OSMDroid) untuk merender peta dan melacak lokasi pengguna secara real-time.
-2. **Jaringan**: Memakai Retrofit2 dengan converter Gson dan OkHttp logging interceptor untuk manajemen kueri API. Semua operasi I/O berjalan di luar thread utama (main thread) melalui Coroutines.
-3. **Pembayaran**: Terintegrasi langsung dengan SDK Midtrans UIKit (mode Sandbox) untuk memproses transaksi belanja atau layanan.
-4. **Manajemen Media**: Memanfaatkan Glide dan Picasso untuk memuat, meng-cache, dan menampilkan gambar asinkron agar UI tetap responsif.
+1. **Beranda Ringkas & Dinamis**:
+   - Header profil bulat pengguna, *search bar* dengan tombol kamera pemindai barang di dalamnya, dan pintasan chat.
+   - Carousel banner promo di bagian atas serta kartu **Flash Sale** dengan *countdown timer* dinamis sesuai tanggal berjalan.
+   - Strip horizontal `1x6` **Pilihan Terbaru**, bagian rekomendasi personal **Untuk Pengguna**, serta katalog grid 2 kolom berfilter kategori dengan tombol **Muat Lebih Banyak**.
+2. **Navigasi Bawah 3 Tab Tetap**:
+   - **Home** (`BerandaActivity`), **Transaksi** (`OrderListActivity`), dan **Profil** (`ProfileActivity`) dengan label permanen di bawah ikon.
+3. **Checkout Kurir & Midtrans In-App**:
+   - Pilihan kurir (*Kurir Lokal Sedagho Bengkalis*, *J&T Express*, *JNE Reguler*, dan *COD / Ambil Langsung*) terhitung otomatis ke total ongkir.
+   - Pembayaran Midtrans diproses langsung di dalam aplikasi tanpa melempar pengguna ke browser eksternal, lalu diteruskan ke halaman **Struk Resmi & Peta Tracking OSMDroid**.
+4. **Profil Terpadu, Dompet, & Buka Toko**:
+   - Saldo **BJPay** (diskon ongkir Rp 5.000) dan **Escrow Rekber**, daftar **Favorit / Wishlist**, **Keranjang Belanja**, **Notifikasi**, serta pendaftaran **Toko Perorangan / Official Store** terpusat di menu Profil.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Pengguna
-    participant UI as UI (Activity/Fragment)
-    participant Net as Retrofit (API)
-    participant Mid as Midtrans SDK
-
-    Pengguna->>UI: Buka aplikasi & lihat peta
-    UI->>Net: Minta data titik lokasi
-    Net-->>UI: Kembalikan JSON (Data lokasi)
-    UI->>UI: Render marker di peta (Google Maps/OSM)
-    Pengguna->>UI: Pilih lokasi & mulai transaksi
-    UI->>Net: Kirim data pesanan
-    Net-->>UI: Kembalikan token transaksi
-    UI->>Mid: Buka antarmuka Midtrans dengan token
-    Mid-->>UI: Status pembayaran (Berhasil/Gagal)
-    UI-->>Pengguna: Tampilkan notifikasi status
-```
+---
 
 ## Spesifikasi Teknis
 
-- **Bahasa**: Kotlin 1.8+
-- **Minimum SDK**: 34 (Android 14)
-- **Target SDK**: 34
+- **Bahasa**: Kotlin (JVM Target 17, Java 21)
+- **SDK**: Min SDK 26 (Android 8.0), Target SDK 34, Compile SDK 35
+- **Tipografi**: Plus Jakarta Sans (`res/font/plus_jakarta_sans.xml`)
 - **Dependensi Utama**:
-  - Retrofit 2.9.0 & Gson
-  - Kotlinx Coroutines 1.6.4
-  - Google Play Services (Maps & Location)
-  - OSMDroid
-  - Midtrans UIKit 2.3.0-SANDBOX
+  - Retrofit 2.9.0, Gson, OkHttp3 Logging Interceptor
+  - Kotlinx Coroutines 1.6.4 & AndroidX Lifecycle ViewModel
+  - Google Play Services (Maps & Location) & OSMDroid 6.1.14
+  - Midtrans UIKit `2.3.0-SANDBOX`
   - Glide 4.15.1 & Picasso 2.8
+
+---
 
 ## Cara Menjalankan
 
-1. Klon repositori.
-2. Buka proyek melalui Android Studio.
-3. Tunggu proses sinkronisasi Gradle selesai.
-4. Hubungkan perangkat fisik Android atau jalankan emulator (API 34 direkomendasikan).
-5. Klik **Run** atau tekan `Shift + F10`.
+1. Klon repositori dan buka proyek di Android Studio.
+2. Pastikan backend **BJBOweb** (`/api/v1`) berjalan di port `8000` (akses emulator melalui `http://10.0.2.2:8000/api/`).
+3. Jalankan sinkronisasi Gradle (`.\gradlew.bat assembleDebug`).
+4. Pilih perangkat fisik atau emulator `emulator_ringan` (API 30+), lalu klik **Run** (`Shift + F10`).

@@ -1,5 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
+    <!-- BJBO Brand Colors synced 1:1 with BJBOweb Tailwind Palette -->
+    <color name="primary">#1E3A8A</color>
+    <color name="primary_dark">#172554</color>
+    <color name="primary_container">#EFF6FF</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="on_primary_container">#1E3A8A</color>
+
+    <!-- Warm Burnt Terracotta Accent (from BJBOweb bjbo-accent) -->
+    <color name="secondary">#C2410C</color>
+    <color name="secondary_dark">#9A3412</color>
+    <color name="secondary_container">#FFF7ED</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="on_secondary_container">#9A3412</color>
+
+    <!-- Functional Feedback Colors (from BJBOweb) -->
+    <color name="accent_emerald">#15803D</color>
+    <color name="accent_emerald_container">#F0FDF4</color>
+    <color name="on_accent_emerald">#FFFFFF</color>
+
+    <color name="warning_amber">#B45309</color>
+    <color name="warning_container">#FFFBEB</color>
+    <color name="on_warning">#78350F</color>
+
+    <color name="danger_red">#B91C1C</color>
+    <color name="danger_container">#FEF2F2</color>
+    <color name="on_danger">#FFFFFF</color>
+
+    <!-- Neutral Surfaces & Backgrounds (from BJBOweb) -->
+    <color name="background">#F8F9FA</color>
+    <color name="background_subtle">#F1F3F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F4F6F8</color>
+    <color name="surface_container_high">#E2E6EA</color>
+
+    <!-- Typography & Iconography -->
+    <color name="text_primary">#18181B</color>
+    <color name="text_secondary">#52525B</color>
+    <color name="text_tertiary">#71717A</color>
+    <color name="text_inverse">#FFFFFF</color>
+
+    <!-- Borders & Dividers -->
+    <color name="border_divider">#E2E6EA</color>
+    <color name="border_subtle">#E9ECEF</color>
+
+    <!-- Base Constants -->
     <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="success_green">#15803D</color>
+    <color name="warm_gold">#D97706</color>
+
+    <!-- Aliases and Component Tokens -->
+    <color name="border">#E2E6EA</color>
+    <color name="divider">#E9ECEF</color>
+    <color name="primary_light">#EFF6FF</color>
+    <color name="surface_container">#F1F3F5</color>
+    <color name="accent">#C2410C</color>
+    <color name="text_hint">#71717A</color>
+
+    <!-- Bottom Navigation Tint Selection -->
+    <color name="nav_active">#1E3A8A</color>
+    <color name="nav_inactive">#64748B</color>
 </resources>

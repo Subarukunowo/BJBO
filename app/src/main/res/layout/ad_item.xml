@@ -1,57 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView
+<com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.BJBO.Card"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="8dp">
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/spacing_s">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical">
 
         <!-- Gambar Iklan -->
         <ImageView
             android:id="@+id/ivAdImage"
             android:layout_width="match_parent"
-            android:layout_height="250dp"
+            android:layout_height="200dp"
             android:scaleType="centerCrop"
-            android:src="@drawable/iklan9" />
+            android:src="@drawable/iklan9"
+            android:contentDescription="Gambar Promo" />
 
-        <!-- Judul Iklan -->
-        <TextView
-            android:id="@+id/tvAdTitle"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:text="Promo Spesial Bulan Ini!"
-            android:textColor="#000000"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_l">
 
-        <!-- Deskripsi Iklan -->
-        <TextView
-            android:id="@+id/tvAdDescription"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="16dp"
-            android:text="Dapatkan diskon hingga 50% untuk semua produk di toko kami. Berlaku hingga akhir bulan."
-            android:textColor="#666666"
-            android:textSize="16sp" />
+            <!-- Judul Iklan -->
+            <TextView
+                android:id="@+id/tvAdTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Promo Spesial Bulan Ini!"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_headline"
+                android:textStyle="bold" />
 
-        <!-- Tombol Aksi -->
-        <Button
-            android:id="@+id/btnAdAction"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginBottom="16dp"
-            android:text="Lihat Penawaran"
-            android:backgroundTint="#FF5722"
-            android:textColor="#FFFFFF" />
+            <!-- Deskripsi Iklan -->
+            <TextView
+                android:id="@+id/tvAdDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_s"
+                android:text="Dapatkan diskon hingga 50% untuk semua produk pilihan di toko kami."
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_body_large" />
+
+            <!-- Tombol Aksi -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAdAction"
+                style="@style/Widget.BJBO.Button.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="@dimen/spacing_m"
+                android:text="Lihat Penawaran" />
+        </LinearLayout>
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

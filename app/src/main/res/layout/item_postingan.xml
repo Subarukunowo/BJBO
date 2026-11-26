@@ -1,85 +1,84 @@
-<androidx.cardview.widget.CardView
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="170dp"
-    android:layout_height="220dp"
-    android:layout_margin="8dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="4dp">
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.BJBO.Card.Outlined"
+    android:layout_width="130dp"
+    android:layout_height="194dp"
+    android:layout_marginEnd="@dimen/spacing_s"
+    android:clickable="true"
+    android:focusable="true">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="229dp"
+        android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- Gambar Produk -->
         <ImageView
             android:id="@+id/ivPostinganImage"
             android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:background="@drawable/bg_rounded_image"
-            android:scaleType="centerCrop" />
+            android:layout_height="96dp"
+            android:scaleType="centerCrop"
+            android:background="@color/surface_variant"
+            android:contentDescription="Foto Barang"
+            tools:src="@drawable/laptop" />
 
-        <!-- Detail Produk -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            android:padding="8dp">
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="6dp"
+            android:gravity="center_vertical">
 
-            <!-- Nama Produk -->
             <TextView
                 android:id="@+id/tvPostinganName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="2"
-                android:text="Nama Produk"
-                android:textColor="#000000"
-                android:textSize="14sp"
-                android:fontFamily="@font/coolveticarg"
-                />
+                android:textColor="@color/text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                tools:text="Smart TV Sony 43" />
 
-            <!-- Lokasi dan Harga Produk -->
+            <TextView
+                android:id="@+id/tvPostinganPrice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/accent_emerald"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:layout_marginTop="2dp"
+                tools:text="Rp2.400.000" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="2dp">
 
-                <!-- Ikon Lokasi -->
                 <ImageView
-                    android:id="@+id/ivLocationIcon"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_marginEnd="4dp"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:src="@drawable/ic_location"
+                    app:tint="@color/text_secondary"
+                    android:contentDescription="Lokasi" />
 
-                    android:contentDescription="Ikon Lokasi"
-                    android:src="@drawable/ic_lokasi" />
-
-                <!-- Lokasi -->
                 <TextView
                     android:id="@+id/tvPostinganLocation"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:ellipsize="end"
+                    android:layout_marginStart="2dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp"
                     android:maxLines="1"
-                    android:text="Lokasi"
-
-                    android:textColor="#808080"
-                    android:textSize="12sp" />
-
-                <!-- Harga -->
-                <TextView
-                    android:id="@+id/tvPostinganPrice"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Rp100"
-                    android:textColor="#FF6347"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:ellipsize="end"
+                    tools:text="Bengkalis" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-    </androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

@@ -7,13 +7,15 @@
         android:required="false" />
 
     <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.INTERNET"/>
-    <meta-data
-        android:name="osmdroid.cache"
-        android:value="CACHE_DIR" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
-        android:allowBackup="true"
+        android:name=".MainApplication"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@drawable/logo"
@@ -21,25 +23,64 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.BJBO"
-        tools:targetApi="31"
-        android:usesCleartextTraffic="true">>
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        tools:targetApi="31">
 
+        <meta-data
+            android:name="osmdroid.cache"
+            android:value="CACHE_DIR" />
 
-        <activity android:name=".LoginActivity"
-            android:exported="true"/>
-        <activity android:name=".BerandaActivity"
-            android:exported="false"/>
-<activity android:name=".RegisterActivity"/>
-        <activity android:name=".ExploreActivity" />
+        <!-- Auth -->
+        <activity
+            android:name=".ui.auth.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ui.auth.RegisterActivity" android:exported="false" />
+        <activity android:name=".ui.auth.LogoutActivity" android:exported="false" />
 
-        <activity android:name=".JualActivity"/>
-        <activity android:name=".PilihLokasiActivity"/>
-        <activity android:name=".PembayaranActivity"/>
-<activity android:name=".ProfileActivity"/>
-        <activity android:name=".AccountActivity"/>
-        <activity android:name=".DetailPostinganActivity" />
-<activity android:name=".LogoutActivity"/>
-        <activity android:name=".UlasanActivity"/>
+        <!-- Home & Discovery -->
+        <activity android:name=".ui.home.BerandaActivity" android:exported="false" />
+        <activity android:name=".ui.home.ExploreActivity" android:exported="false" />
+        <activity android:name=".ui.home.FavoriteActivity" android:exported="false" />
+        <activity android:name=".ui.home.AdActivity" android:exported="false" />
+
+        <!-- Product & Community -->
+        <activity android:name=".ui.product.DetailPostinganActivity" android:exported="false" />
+        <activity android:name=".ui.product.JualActivity" android:exported="false" />
+        <activity android:name=".ui.product.PilihLokasiActivity" android:exported="false" />
+        <activity android:name=".ui.product.UlasanActivity" android:exported="false" />
+        <activity android:name=".ui.product.LaporanActivity" android:exported="false" />
+
+        <!-- Cart & Checkout -->
+        <activity android:name=".ui.cart.CartActivity" android:exported="false" />
+        <activity android:name=".ui.cart.PembayaranActivity" android:exported="false" />
+        <activity android:name=".ui.cart.KonfirmasiActivity" android:exported="false" />
+
+        <!-- Order Tracking & Invoice -->
+        <activity android:name=".ui.order.OrderListActivity" android:exported="false" />
+        <activity android:name=".ui.order.InvoiceTrackingActivity" android:exported="false" />
+
+        <!-- Chat -->
+        <activity android:name=".ui.chat.ChatActivity" android:exported="false" />
+
+        <!-- Wallet BJPay & Rekber -->
+        <activity android:name=".ui.wallet.WalletActivity" android:exported="false" />
+
+        <!-- Store -->
+        <activity android:name=".ui.store.BukaTokoActivity" android:exported="false" />
+
+        <!-- Notification -->
+        <activity android:name=".ui.notification.NotificationActivity" android:exported="false" />
+
+        <!-- Profile & Account -->
+        <activity android:name=".ui.profile.ProfileActivity" android:exported="false" />
+        <activity android:name=".ui.profile.AccountActivity" android:exported="false" />
+        <activity android:name=".ui.profile.EditProfileActivity" android:exported="false" />
     </application>
 
 </manifest>

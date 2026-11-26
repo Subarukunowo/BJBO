@@ -1,22 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:background="@color/background">
 
     <!-- Header Section -->
     <TextView
         android:id="@+id/tvExploreTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Telusuri"
-        android:textSize="24sp"
+        android:text="Eksplorasi"
+        android:textSize="@dimen/text_display"
         android:textStyle="bold"
-        android:textColor="#000"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
+        android:textColor="@color/text_primary"
+        android:layout_marginStart="@dimen/spacing_l"
+        android:layout_marginTop="@dimen/spacing_l"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -25,105 +26,115 @@
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:src="@drawable/ic_menu"
-        android:contentDescription="Menu Icon"
-        android:layout_marginEnd="16dp"
-        android:layout_marginTop="16dp"
+        android:contentDescription="Menu Kategori"
+        app:tint="@color/text_primary"
+        android:layout_marginEnd="@dimen/spacing_l"
+        android:layout_marginTop="@dimen/spacing_l"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Search Bar -->
-    <EditText
-        android:id="@+id/etSearch"
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/searchCard"
         android:layout_width="0dp"
-        android:layout_height="48dp"
-        android:hint="Cari..."
-        android:background="@drawable/bg_search_bar"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:drawableStart="@drawable/ic_search"
-        android:layout_margin="16dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/spacing_l"
+        app:cardCornerRadius="@dimen/radius_pill"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/border_divider"
+        app:strokeWidth="1dp"
+        app:cardBackgroundColor="@color/surface"
         app:layout_constraintTop_toBottomOf="@id/tvExploreTitle"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent">
 
-    <!-- Category Chips -->
+        <EditText
+            android:id="@+id/etSearch"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/search_bar_height"
+            android:hint="Cari produk atau kategori..."
+            android:textColorHint="@color/text_tertiary"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_body_large"
+            android:background="@color/transparent"
+            android:paddingStart="@dimen/spacing_l"
+            android:paddingEnd="@dimen/spacing_l"
+            android:drawableStart="@drawable/ic_search"
+            android:drawablePadding="@dimen/spacing_s"
+            android:singleLine="true"
+            android:imeOptions="actionSearch" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Category Filter Chips -->
     <HorizontalScrollView
         android:id="@+id/chipCategoryScroll"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        app:layout_constraintTop_toBottomOf="@id/etSearch"
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:scrollbars="none"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/spacing_l"
+        android:paddingEnd="@dimen/spacing_l"
+        app:layout_constraintTop_toBottomOf="@id/searchCard"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <LinearLayout
+        <com.google.android.material.chip.ChipGroup
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp">
+            app:singleSelection="true">
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBooks"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/Widget.BJBO.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Books" />
+                android:text="Buku &amp; Belajar" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipGames"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/Widget.BJBO.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Games"
-                android:layout_marginStart="8dp" />
+                android:text="Hobi &amp; Game" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipMusic"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/Widget.BJBO.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Music"
-                android:layout_marginStart="8dp" />
+                android:text="Musik &amp; Audio" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipCamera"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/Widget.BJBO.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Camera"
-                android:layout_marginStart="8dp" />
-        </LinearLayout>
+                android:text="Kamera &amp; Foto" />
+        </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
-    <!-- Fragment Container -->
+    <!-- Fragment Container for Explore Feed -->
     <FrameLayout
         android:id="@+id/exploreFragmentContainer"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="8dp"
+        android:layout_marginTop="@dimen/spacing_s"
         app:layout_constraintTop_toBottomOf="@id/chipCategoryScroll"
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:ignore="NotSibling"
-        tools:layout_editor_absoluteY="200dp" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Bottom Navigation -->
+    <!-- Bottom Navigation Bar -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
+        style="@style/Widget.BJBO.BottomNavigationView"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="#E4000000"
-        android:elevation="8dp"
+        android:layout_height="@dimen/bottom_nav_height"
         app:itemIconSize="24dp"
-        app:itemIconTint="@color/selector_bottom_nav_icon"
-        app:itemTextColor="@color/selector_bottom_nav_icon"
+        app:menu="@menu/bottom_nav_menu"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:menu="@menu/bottom_nav_menu" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

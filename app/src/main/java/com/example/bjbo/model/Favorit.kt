@@ -1,7 +1,5 @@
 package com.example.bjbo.model
 
-import Postingan
-
 data class FavoritResponse(
     val success: Boolean,           // Status keberhasilan API
     val message: String,            // Pesan dari API

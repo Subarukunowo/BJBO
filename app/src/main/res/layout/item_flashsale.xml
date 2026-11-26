@@ -1,42 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.BJBO.Card"
+    android:layout_width="144dp"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="8dp">
+    android:layout_margin="@dimen/spacing_xs"
+    android:clickable="true"
+    android:focusable="true">
 
-    <ImageView
-        android:id="@+id/ivGambar"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
-        android:scaleType="centerCrop"
-        android:contentDescription="@string/app_name" />
-
-    <TextView
-        android:id="@+id/tvNamaBarang"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Nama Produk"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:paddingTop="4dp" />
+        android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/tvHargaOriginal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Rp 1.000.000"
-        android:textSize="12sp"
-        android:textColor="#888"
-        android:paddingTop="2dp" />
+        <!-- Flash Sale Image with Discount Badge -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="110dp">
 
-    <TextView
-        android:id="@+id/tvHargaDiskon"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Rp 800.000"
-        android:textSize="12sp"
-        android:textColor="#FF6347"
-        android:paddingTop="2dp" />
-</LinearLayout>
+            <ImageView
+                android:id="@+id/ivGambar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:background="@color/surface_variant"
+                android:contentDescription="@string/app_name" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="@dimen/spacing_xs"
+                android:background="@color/danger_red"
+                android:paddingStart="@dimen/spacing_xs"
+                android:paddingEnd="@dimen/spacing_xs"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:text="PROMO"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_micro"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_s">
+
+            <TextView
+                android:id="@+id/tvNamaBarang"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_body_small"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end"
+                tools:text="Nama Flash Sale" />
+
+            <!-- Original Strike-through Price -->
+            <TextView
+                android:id="@+id/tvHargaOriginal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_tertiary"
+                android:textSize="@dimen/text_caption"
+                android:layout_marginTop="2dp"
+                tools:text="Rp 1.000.000" />
+
+            <!-- Discounted Final Price -->
+            <TextView
+                android:id="@+id/tvHargaDiskon"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/danger_red"
+                android:textSize="@dimen/text_price"
+                android:textStyle="bold"
+                android:layout_marginTop="1dp"
+                tools:text="Rp 750.000" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

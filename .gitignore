@@ -13,3 +13,10 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Markdown documentation files (keep README tracked)
+*.md
+!README.md
+!prd.md
+!skills.md
+!design.md
